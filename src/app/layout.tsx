@@ -18,22 +18,24 @@ export const metadata: Metadata = {
   description: "Phase 0 selection drive",
 };
 
-// ponytail: Simple global navigation bar inlined directly to avoid file sprawl
+// ponytail: Simple global navigation bar optimized for mobile screen constraints
 function Navbar() {
   return (
-    <header className="w-full absolute top-0 left-0 z-30 px-6 sm:px-12 py-6 flex items-center justify-between font-sans selection:bg-[#1C1C1C] selection:text-[#F9F8F6]">
-      <Link href="/" className="font-serif text-lg sm:text-xl tracking-tight font-medium hover:opacity-70 transition-opacity text-[#1C1C1C]">
+    <header className="w-full absolute top-0 left-0 z-30 px-4 sm:px-12 py-5 sm:py-6 flex items-center justify-between font-sans selection:bg-[#1C1C1C] selection:text-[#F9F8F6]">
+      <Link href="/" className="font-serif text-base sm:text-xl tracking-tight font-semibold hover:opacity-70 transition-opacity text-[#1C1C1C] shrink-0">
         GPREC T&P
       </Link>
-      <nav className="flex items-center gap-6 sm:gap-8 text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-[#1C1C1C]/75">
+      <nav className="flex items-center gap-3.5 sm:gap-8 text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-[#1C1C1C]/75">
         <Link href="/tnp" className="hover:text-black transition-colors hover:underline underline-offset-4 decoration-1">
           Tnp
         </Link>
         <Link href="/student-profiles" className="hover:text-black transition-colors hover:underline underline-offset-4 decoration-1">
-          Student Profiles
+          <span className="hidden sm:inline">Student Profiles</span>
+          <span className="sm:hidden">Students</span>
         </Link>
         <Link href="/faculty-profiles" className="hover:text-black transition-colors hover:underline underline-offset-4 decoration-1">
-          Faculty Profiles
+          <span className="hidden sm:inline">Faculty Profiles</span>
+          <span className="sm:hidden">Faculty</span>
         </Link>
       </nav>
     </header>
