@@ -1,7 +1,7 @@
 "use client";
 
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Instagram } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export default function Home() {
@@ -87,22 +87,26 @@ export default function Home() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.2, duration: 1 }}
-        className="w-full px-6 md:px-8 pt-6 pb-8 md:pb-6 flex flex-col md:flex-row items-center md:justify-between gap-4 text-[12px] sm:text-[13px] font-sans text-[#1C1C1C] opacity-50 hover:opacity-75 transition-opacity duration-300 z-20 shrink-0"
+        className="w-full px-6 md:px-8 pt-6 pb-8 md:pb-6 flex flex-col md:flex-row items-center md:justify-between gap-4 text-[12px] sm:text-[13px] font-sans text-[#1C1C1C] z-20 shrink-0"
       >
-        <div className="flex flex-wrap items-center justify-center gap-3">
+        {/* ponytail: contact links kept secondary */}
+        <div className="flex flex-wrap items-center justify-center gap-3 opacity-50 hover:opacity-75 transition-opacity duration-300">
           <span className="font-medium uppercase tracking-wider">Contact Us:</span>
           <a href="tel:+919491212400" className="hover:underline underline-offset-4 decoration-1">Mohammad Ismail</a>
           <span className="opacity-40">•</span>
           <a href="tel:+919390375499" className="hover:underline underline-offset-4 decoration-1">Mohith</a>
         </div>
         
+        {/* ponytail: highlighted instagram link with icon and brand color hover */}
         <a 
           href="https://www.instagram.com/tnpclub_gprec" 
           target="_blank" 
           rel="noopener noreferrer" 
-          className="flex items-center gap-1 hover:underline underline-offset-4 decoration-1 font-medium uppercase tracking-wider"
+          className="flex items-center gap-2 px-4 py-2 bg-[#1C1C1C] text-[#F9F8F6] rounded-full hover:bg-gradient-to-r hover:from-[#E1306C] hover:to-[#C13584] transition-all duration-300 shadow-[0_4px_12px_rgba(28,28,28,0.15)] hover:shadow-[0_4px_20px_rgba(225,48,108,0.3)] group text-[11px] sm:text-xs font-semibold uppercase tracking-wider shrink-0"
         >
-          Instagram <ArrowUpRight className="w-3 h-3" strokeWidth={2} />
+          <Instagram className="w-4 h-4 group-hover:scale-110 transition-transform" />
+          <span>Instagram</span>
+          <ArrowUpRight className="w-3 h-3 opacity-60 group-hover:opacity-100 transition-opacity" strokeWidth={2} />
         </a>
       </motion.div>
     </div>
