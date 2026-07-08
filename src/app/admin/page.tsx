@@ -14,6 +14,25 @@ interface Profile {
   current_phase?: string;
 }
 
+// ponytail: Declared outside component render to avoid state reset and ESLint errors
+const ScoreSlider = ({ label, value, onChange }: { label: string, value: number, onChange: (v: number) => void }) => (
+  <div className="flex-1 bg-white/50 backdrop-blur-md p-6 rounded-2xl border border-gray-200/50 shadow-sm">
+    <label className="flex justify-between items-end mb-4">
+      <span className="text-sm font-semibold tracking-widest uppercase text-gray-500">{label}</span>
+      <span className="text-3xl font-bold tracking-tighter text-gray-900 tabular-nums">{value}<span className="text-xl text-gray-300 font-light">/10</span></span>
+    </label>
+    <input
+      type="range"
+      min="0"
+      max="10"
+      step="1"
+      value={value}
+      onChange={(e) => onChange(parseInt(e.target.value))}
+      className="w-full h-3 bg-gray-200 rounded-full appearance-none cursor-pointer accent-black transition-all hover:bg-gray-300"
+    />
+  </div>
+);
+
 export default function AdminDashboard() {
   const [organizerName, setOrganizerName] = useState("");
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -218,24 +237,6 @@ export default function AdminDashboard() {
       </div>
     );
   }
-
-  const ScoreSlider = ({ label, value, onChange }: { label: string, value: number, onChange: (v: number) => void }) => (
-    <div className="flex-1 bg-white/50 backdrop-blur-md p-6 rounded-2xl border border-gray-200/50 shadow-sm">
-      <label className="flex justify-between items-end mb-4">
-        <span className="text-sm font-semibold tracking-widest uppercase text-gray-500">{label}</span>
-        <span className="text-3xl font-bold tracking-tighter text-gray-900 tabular-nums">{value}<span className="text-xl text-gray-300 font-light">/10</span></span>
-      </label>
-      <input
-        type="range"
-        min="0"
-        max="10"
-        step="1"
-        value={value}
-        onChange={(e) => onChange(parseInt(e.target.value))}
-        className="w-full h-3 bg-gray-200 rounded-full appearance-none cursor-pointer accent-black transition-all hover:bg-gray-300"
-      />
-    </div>
-  );
 
   return (
     <div 

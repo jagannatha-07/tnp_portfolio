@@ -17,7 +17,10 @@ export default function TestPortal() {
 
   // Load state from local storage on mount to act as a safety net
   useEffect(() => {
-    setIsMounted(true);
+    // ponytail: Defer state update to next tick to avoid synchronous cascading renders
+    setTimeout(() => {
+      setIsMounted(true);
+    }, 0);
     const saved = localStorage.getItem("test_portal_data");
     if (saved) {
       try {
@@ -25,7 +28,7 @@ export default function TestPortal() {
         if (parsed.rollNumber) setRollNumber(parsed.rollNumber);
         if (parsed.answers) setAnswers(parsed.answers);
         if (parsed.blogContent) setBlogContent(parsed.blogContent);
-      } catch (e) {
+      } catch {
         console.error("Failed to parse local storage data.");
       }
     }
@@ -115,8 +118,9 @@ export default function TestPortal() {
       // Clear local storage upon success
       localStorage.removeItem("test_portal_data");
       setIsSuccess(true);
-    } catch (error: any) {
-      setErrorMsg(error.message || "Failed to submit test. Please check your connection and try again.");
+    } catch (error: unknown) {
+      const err = error as { message?: string };
+      setErrorMsg(err.message || "Failed to submit test. Please check your connection and try again.");
     } finally {
       setIsSubmitting(false);
     }

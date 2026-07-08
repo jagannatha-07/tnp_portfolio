@@ -35,8 +35,9 @@ export default function RegisterPage() {
       }
 
       setIsSuccess(true);
-    } catch (error: any) {
-      setErrorMsg(error.message || "An error occurred during registration. Please try again.");
+    } catch (error: unknown) {
+      const err = error as { message?: string };
+      setErrorMsg(err.message || "An error occurred during registration. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
